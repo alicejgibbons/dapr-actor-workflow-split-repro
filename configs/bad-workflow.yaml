@@ -1,0 +1,11 @@
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: split
+spec:
+  actors:
+    stateStores:
+      - name: wallet-transactions
+        actorTypes: [LedgerActor]
+  workflow:
+    stateStore: missing-wf-store
