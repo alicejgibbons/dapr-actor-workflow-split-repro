@@ -1,0 +1,11 @@
+# Workflows keep using the default actor state store (the Diagrid-managed
+# workflow store, "workflows-state"); only LedgerActor gets a custom store.
+apiVersion: dapr.io/v1alpha1
+kind: Configuration
+metadata:
+  name: split
+spec:
+  actors:
+    stateStores:
+      - name: wallet-transactions
+        actorTypes: [LedgerActor]

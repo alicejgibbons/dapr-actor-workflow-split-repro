@@ -15,8 +15,19 @@ the same app ID to different state stores, on Diagrid Catalyst.
     ./run.sh bad-workflow   # workflow bound to a missing store: workflow fails to start, actor still OK
     ./run.sh split          # restore
 
+Variant: workflows on the Diagrid-managed workflow store, actors on a custom store
+(`workflows-state` is the managed store, and the default actor state store):
+
+    ./run.sh managed-workflow              # only spec.actors.stateStores; workflows use the default (managed) store
+    ./run.sh managed-workflow-explicit     # same, with spec.workflow.stateStore: workflows-state named explicitly
+    ./run.sh managed-workflow-bad-actors   # actor bound to a missing store: actor fails, workflow still completes
+
 ## Results (2026-12-17, region diagrid-aws-eu-west, Dapr 1.20.0)
 All three behaved as above. A binding never falls back to the default store.
+
+Managed-workflow variant (same date): `managed-workflow` and `managed-workflow-explicit` both passed
+(actor write/read OK, workflow completes); `managed-workflow-bad-actors` failed only the actor calls
+with ERR_ACTOR_STATE_STORE_NOT_FOUND while the workflow completed.
 
 ## Caveats
 - Both extra components share one managed KV (limit of 1 per project), so storage is not physically
