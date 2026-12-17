@@ -1,4 +1,4 @@
-module github.com/alicegibbons/dapr-actor-workflow-split-repro
+module github.com/alicejgibbons/dapr-actor-workflow-split-repro
 
 go 1.26.0
 
